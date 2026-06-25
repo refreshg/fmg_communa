@@ -617,32 +617,6 @@
       </div>
     </header>
     <div class="screen-content" id="screenContent">
-      <div class="screen screen-auth" data-screen="login">
-        <div class="login-bg-slideshow" id="loginBgSlideshow" aria-hidden="true"></div>
-        <div class="login-bg-overlay" aria-hidden="true"></div>
-        <div class="login-panel">
-          <div class="login-brand-top">
-            <svg class="brand-lockup brand-lockup--login fmg-wordmark-svg" viewBox="0 0 124 50" role="img" aria-label="FMG soft"><text x="0" y="31" font-family="Comfortaa, Arial, sans-serif" font-weight="700" font-size="34" letter-spacing="-0.09em"><tspan fill="#E8EDF2">F</tspan><tspan fill="#EC1D25" dx="-3">M</tspan><tspan fill="#E8EDF2" dx="-3">G</tspan></text><text x="3" y="46" font-family="Comfortaa, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#E8EDF2" letter-spacing="0.24em">soft</text></svg>
-          </div>
-          <div class="login-form-wrap">
-            <form class="login-form-card" id="loginForm" autocomplete="on">
-              <div class="login-field">
-                <label for="loginUser">მომხმარებელი</label>
-                <input type="text" id="loginUser" name="username" placeholder="მომხმარებელი" autocomplete="username" />
-              </div>
-              <div class="login-field">
-                <label for="loginPass">პაროლი</label>
-                <input type="password" id="loginPass" name="password" placeholder="პაროლი" autocomplete="current-password" />
-              </div>
-              <button type="submit" class="login-btn" id="btnLogin">შესვლა</button>
-            </form>
-            <div class="login-links">
-              <button type="button" class="login-link" id="btnForgotPass">დაგავიწყდა პაროლი?</button>
-              <button type="button" class="login-link" id="btnRegister">რეგისტრაცია</button>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="screen active" data-screen="home">
         <div class="page-pad home-pad">
           <div class="home-partners-block">
@@ -714,7 +688,6 @@
             <button type="button" class="menu-link" id="btnServiceLink"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="menu-txt">სერვისის ლინკი</span><span class="menu-chev">›</span></button>
             <button type="button" class="menu-link" data-goto="privacy"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="menu-txt">კონფიდენციალურობა</span><span class="menu-chev">›</span></button>
             <button type="button" class="menu-link" data-goto="terms"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span><span class="menu-txt">წესები და პირობები</span><span class="menu-chev">›</span></button>
-            <button type="button" class="menu-link menu-link--logout" id="btnMenuLogout"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="menu-txt">გამოსვლა</span><span class="menu-chev">›</span></button>
           </div>
         </div>
       </div>
@@ -1326,7 +1299,7 @@
       </nav>
   </div>
   <script>
-    const AUTH_KEY='samezoblo_session',PROJECT_KEY='samezoblo_project',PHOTO_KEY='samezoblo_profile_photo',SERVICE_REQUESTS_KEY='samezoblo_service_requests',TICKETS_KEY='samezoblo_tickets',LEADS_KEY='samezoblo_project_leads',PENDING_DOCS_KEY='samezoblo_pending_docs',NOTIF_LIFT_READ_KEY='samezoblo_notif_lift_read';
+    const PROJECT_KEY='samezoblo_project',PHOTO_KEY='samezoblo_profile_photo',SERVICE_REQUESTS_KEY='samezoblo_service_requests',TICKETS_KEY='samezoblo_tickets',LEADS_KEY='samezoblo_project_leads',PENDING_DOCS_KEY='samezoblo_pending_docs',NOTIF_LIFT_READ_KEY='samezoblo_notif_lift_read';
     function isLiftNotifUnread(){return localStorage.getItem(NOTIF_LIFT_READ_KEY)!=='1'}
     function markLiftNotifRead(){
       if(!isLiftNotifUnread())return;
@@ -1370,7 +1343,6 @@
     const tabToScreen={profile:'home',property:'property',service:'service',finances:'payments',community:'marketing',menu:'menu'};
     const screenToTab={home:'profile',menu:'menu',profile:'profile','menu-profile':'menu',property:'property',access:'property','projects-all':'property','project-detail':'property',service:'service','service-new':'service',ticketing:'service',payments:'finances',marketing:'community',notifications:'community','construction-progress':'community','news-detail':'community',settings:'menu',offers:'community','offer-detail':'community',events:'community',partners:'community','partner-detail':'community','how-it-works':'menu',privacy:'menu',terms:'menu'};
     const screens=[
-      {id:'login',label:'Login'},
       {id:'home',label:'მთავარი'},
       {id:'menu',label:'პარამეტრები'},
       {id:'property',label:'ქონება'},
@@ -1565,46 +1537,6 @@
     function projectCardHTML(p,large){
       const cls=large?'project-card-lg project-card':'project-card';
       return `<button type="button" class="${cls}" data-project-id="${p.id}"><div class="project-visual" style="background-image:url('${p.photo}')"></div><div class="project-overlay"></div><span class="project-name">${p.name}</span></button>`;
-    }
-    let loginSlideTimer=null;
-    let loginBgIdx=0;
-    const LOGIN_BG_SLIDES=[
-      {name:'Central East Tower',photo:'assets/login/login-building-1.jpg'},
-      {name:'Skyline Residence',photo:'assets/login/login-building-2.jpg'},
-      {name:'Horizon Block',photo:'assets/login/login-building-3.jpg'},
-      {name:'Park View House',photo:'assets/login/login-building-4.jpg'},
-      {name:'Blue Bay Tower',photo:'assets/login/login-building-5.jpg'}
-    ];
-    function getLoginBgSlides(){return LOGIN_BG_SLIDES}
-    function loginBgSlideHTML(s,i){
-      const src=encodeURI(s.photo);
-      const name=(s.name||'').replace(/"/g,'');
-      return `<div class="login-bg-slide${i===0?' on':''}" data-slide="${i}"><img src="${src}" alt="${name}" width="1920" height="1080" decoding="async"${i===0?' fetchpriority="high"':''}></div>`;
-    }
-    function loginBgGoTo(i){
-      const root=document.getElementById('loginBgSlideshow');
-      const slides=root?[...root.querySelectorAll('.login-bg-slide')]:[];
-      if(!slides.length)return;
-      const idx=((i%slides.length)+slides.length)%slides.length;
-      slides.forEach((s,j)=>s.classList.toggle('on',j===idx));
-      loginBgIdx=idx;
-    }
-    function stopLoginSlideshow(){
-      if(loginSlideTimer){clearInterval(loginSlideTimer);loginSlideTimer=null;}
-    }
-    function restartLoginSlideshow(){
-      stopLoginSlideshow();
-      loginSlideTimer=setInterval(()=>loginBgGoTo(loginBgIdx+1),2000);
-    }
-    function renderLoginBg(){
-      const loginBg=document.getElementById('loginBgSlideshow');
-      if(!loginBg)return;
-      loginBgIdx=0;
-      const slides=getLoginBgSlides();
-      loginBg.innerHTML=slides.map((s,i)=>loginBgSlideHTML(s,i)).join('');
-      slides.forEach(s=>{const img=new Image();img.src=s.photo});
-      loginBgGoTo(0);
-      restartLoginSlideshow();
     }
     function offerPhoto(projectId){const p=PROJECTS.find(x=>x.id===projectId);return p?p.photo:PROJECTS[0].photo}
     function offerTagClass(tag){return/tag|გათამაშ|საახალწლ/i.test(tag)?'tag-violet':'tag-teal'}
@@ -1816,7 +1748,6 @@
       showScreen('partner-detail');
     }
     function renderProjects(){
-      renderLoginBg();
       renderOffers();
       renderPartners();
       renderHomePartners();
@@ -1845,9 +1776,7 @@
       document.querySelectorAll('.screen-nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===navId));
       const tabId=screenToTab[navId]||(tabs.includes(navId)?navId:null);
       document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',!!tabId&&t.dataset.tab===tabId));
-      document.getElementById('tabBar').style.display=navId==='login'?'none':'flex';
-      if(navId==='login')restartLoginSlideshow();
-      else stopLoginSlideshow();
+      document.getElementById('tabBar').style.display='flex';
       document.getElementById('appTopbar').classList.toggle('visible',navId==='home'||navId==='property'||navId==='access'||navId==='projects-all'||navId==='project-detail'||navId==='service'||navId==='service-new'||navId==='ticketing'||navId==='payments'||navId==='menu-profile'||navId==='construction-progress'||tabId==='community'||tabId==='menu');
       if(navId==='property'){
         setProjectsDetailMode(false);
@@ -1870,14 +1799,6 @@
         renderFinPropertyTable();
       }
     }
-    document.getElementById('loginForm')?.addEventListener('submit',e=>{
-      e.preventDefault();
-      localStorage.setItem(AUTH_KEY,'1');
-      showScreen('home');
-    });
-    document.getElementById('btnForgotPass')?.addEventListener('click',()=>alert('პაროლის აღდგენის ბმული მალე დაემატება.'));
-    document.getElementById('btnRegister')?.addEventListener('click',()=>alert('რეგისტრაცია მალე დაემატება.'));
-    document.getElementById('btnMenuLogout')?.addEventListener('click',()=>{localStorage.removeItem(AUTH_KEY);showScreen('login')});
     document.getElementById('btnServiceLink')?.addEventListener('click',()=>{
       const url='https://community.app/service/abc123';
       navigator.clipboard?.writeText(url).catch(()=>{});
@@ -2837,7 +2758,7 @@
     bindProfilePhoto();
     updateNotificationUI();
 
-    showScreen(localStorage.getItem(AUTH_KEY)==='1'?'home':'login');
+    showScreen('home');
   </script>
 </body>
 </html>
